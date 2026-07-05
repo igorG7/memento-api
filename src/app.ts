@@ -20,6 +20,7 @@ class App {
   }
 
   private middlewares() {
+    this.app.set("trust proxy", 1);
     this.app.use(helmet);
     this.app.use(
       cors({
