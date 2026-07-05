@@ -1,39 +1,3 @@
-// import { Readable } from "stream";
-// import cloudinary from "../../config/cloudinary.ts";
-
-// class CloudinaryService {
-//   uploadToCloudinary = async (buffer: Buffer, folder: string) => {
-//     return new Promise((resolve, reject) => {
-//       const stream = cloudinary.uploader.upload_stream(
-//         {
-//           folder,
-//           resource_type: "image",
-//         },
-//         (error, result) => {
-//           if (error || !result) return reject(error);
-
-//           resolve({
-//             publicId: result.public_id,
-//             secureUrl: result.secure_url,
-//             width: result.width,
-//             height: result.height,
-//             bytes: result.bytes,
-//             format: result.format,
-//           });
-//         },
-//       );
-
-//       Readable.from(buffer).pipe(stream);
-//     });
-//   };
-
-//   deleteFromCloudinary = async (public_id: string) => {
-//     await cloudinary.uploader.destroy(public_id);
-//   };
-// }
-
-// export default new CloudinaryService();
-
 import { Readable } from "stream";
 import cloudinary from "../../config/cloudinary.js";
 import type { UploadApiResponse, UploadApiErrorResponse } from "cloudinary";
@@ -89,6 +53,10 @@ class CloudinaryService {
       console.error("Erro no serviço Cloudinary (delete):", error);
       throw error;
     }
+  };
+
+  health = async () => {
+    return await cloudinary.api.ping();
   };
 }
 
