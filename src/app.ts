@@ -1,5 +1,6 @@
 import express, { type Application } from "express";
 import cors from "cors";
+import morgan from "morgan";
 
 import MongoDB from "./config/mongoDB-config.js";
 import helmet from "./config/helmet-config.js";
@@ -21,6 +22,7 @@ class App {
 
   private middlewares() {
     this.app.set("trust proxy", 1);
+    this.app.use(morgan("combined"));
     this.app.use(helmet);
     this.app.use(
       cors({
