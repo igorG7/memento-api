@@ -8,6 +8,9 @@ interface HttpError extends Error {
 }
 
 export const launchError = (error: HttpError, req: Request, res: Response, next: NextFunction) => {
+  console.log(`${error.statusCode} | ${error.message} | ${error?.details}`);
+  console.log(error.stack);
+
   if (error && error.statusCode) {
     return res.status(error.statusCode).json({
       statusCode: error.statusCode,
