@@ -8,13 +8,16 @@ class PhotoService {
     const uploads = await Promise.all(
       buffers.map(
         async (buffer: any) =>
-          await cloudinaryService.uploadToCloudinary(buffer, `memento/events/${data.eventId}`),
+          await cloudinaryService.uploadToCloudinary(
+            buffer,
+            `memento/events/casamento-gabriel-nicole`,
+          ),
       ),
     );
 
     const uploadToSave = uploads.map((u) => {
       return {
-        eventId: data.eventId,
+        eventId: "6a51946aa57c14594720aaa4",
         guestName: data.guestName,
         category: data.category,
         cloudinary: {
@@ -37,8 +40,11 @@ class PhotoService {
 
   list = async (page: number, limit: number) => {
     const skip = (page - 1) * limit;
-    const photos = await Photo.find().limit(limit).skip(skip).sort({ uploadedAt: -1 });
-    const sizeCollection = await Photo.countDocuments();
+    const photos = await Photo.find({ eventId: "6a51946aa57c14594720aaa4" })
+      .limit(limit)
+      .skip(skip)
+      .sort({ uploadedAt: -1 });
+    const sizeCollection = await Photo.countDocuments({ eventId: "6a51946aa57c14594720aaa4" });
 
     const totalPages = Math.ceil(sizeCollection / limit);
 
